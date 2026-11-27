@@ -1,0 +1,191 @@
+/*
+ * ธีม "เกาะลอยฟ้าใต้แสงออโรรา" — ไฟล์นี้แก้ได้เลย ไม่ต้อง build (เปิด index.html ใหม่ก็เห็นผล)
+ * ---------------------------------------------------------------------------
+ * 1) รูปตกแต่งของธีม  → วางไฟล์ใหม่ชื่อเดิมลงใน assets/theme/ หรือแก้บรรทัด url(...) ด้านล่าง
+ *                         ใช้ .svg .png .jpg .webp ได้ทั้งหมด (คู่มือ: วิธีเปลี่ยนรูป.md)
+ * 2) สีหลักของธีม      → แก้รหัสสีในหมวด "สีหลัก"
+ * 3) ฟอนต์             → ไฟล์อยู่ใน assets/fonts/ (โหลดมาจาก Google Fonts แล้ว ใช้ได้แม้ไม่ต่อเน็ต)
+ *
+ * ที่อยู่ไฟล์ในนี้นับจากโฟลเดอร์ assets/css/ จึงขึ้นต้นด้วย ../theme/ หรือ ../fonts/
+ * รูปของเนื้อเรื่อง (ฉาก ตัวละคร โลโก้) ไม่ได้อยู่ที่นี่ — อยู่ใน assets/img/ ดู ASSETS.md
+ */
+:root {
+  /* ---------- รูปตกแต่งของธีม (assets/theme/) ---------- */
+  --theme-moon: url("../theme/moon.png");
+  /* ดวงจันทร์ มุมขวาบน + จานจันทร์หน้าคั่นบท (สี่เหลี่ยมจัตุรัส พื้นโปร่งใส) */
+  --theme-moon-ring: url("../theme/moon-ring.png");
+  /* วงสลักบนจานจันทร์หน้าคั่นบท (เส้นสีขาว พื้นโปร่งใส สี่เหลี่ยมจัตุรัส) */
+  --theme-aurora: url("../theme/aurora.webp");
+  /* ม่านแสงออโรรา 1 ผืน (เส้นแสงสีขาว พื้นโปร่งใสหรือดำ — สีมาจากทางที่ผู้เล่นเลือก) แนะนำ PNG/WebP เพราะ SVG ที่มีเบลอทำให้เว็บกระตุก (aurora.svg = ไฟล์ต้นฉบับ) */
+  --theme-isles-far: url("../theme/isles-far.svg");
+  /* แถบเกาะไกล (ต่อกันซ้ำแนวนอนได้ พื้นโปร่งใส) */
+  --theme-isle-left: url("../theme/isle-left.png");
+  /* เกาะลอยดวงเล็ก (พื้นโปร่งใส) */
+  --theme-isle-right: url("../theme/isle-right.png");
+  /* เกาะลอยดวงใหญ่ใต้จันทร์ (พื้นโปร่งใส) */
+  --theme-isle-base: url("../theme/isle-base.png");
+  /* ใต้เกาะที่เมืองตั้งอยู่ ในกรอบฉากที่ยังไม่มีรูป (พื้นโปร่งใส) */
+  --theme-mist: url("../theme/mist.svg");
+  /* แถบหมอก (ต่อกันซ้ำแนวนอนได้ พื้นโปร่งใส) */
+  --theme-tablet: url("../theme/tablet.png");
+  /* กรอบแผ่นหินคริสตัลของการ์ด (ตัด 9 ช่อง: มุมกว้าง 1/3 ของด้าน เช่นรูป 96px มุมละ 32px) */
+  --theme-halo: url("../theme/crystal-halo.png");
+  /* มงกุฎคริสตัลหลังตราหน้าผลลัพธ์ (พื้นโปร่งใส) */
+  --theme-divider: url("../theme/divider.png");
+  /* เส้นคั่นใต้ชื่อเมืองบนหน้าปก (พื้นโปร่งใส 160×14) */
+  --theme-star: url("../theme/star.png");
+  /* ดาวสี่แฉก = ฉากที่ยังไม่ได้ตอบ บนแถบด้านบน (พื้นโปร่งใส) */
+  --theme-guide: url("../theme/guide-orb.png");
+  /* ตัวนำทาง "ดวงไฟ" หน้าข้อความเล่าเรื่อง หน้าปก และหน้าเฉลย (จัตุรัส พื้นโปร่งใส) */
+  --theme-ch1: url("../theme/chapter-1.png");
+  /* ภาพประจำบท 1 ในแถบรูปฉาก ตอนยังไม่มีรูปจริง (2:1 ของสำคัญอยู่กลางภาพ) */
+  --theme-ch2: url("../theme/chapter-2.png");
+  /* ภาพประจำบท 2 */
+  --theme-ch3: url("../theme/chapter-3.png");
+  /* ภาพประจำบท 3 (ย่าน + ประตูหินผา) */
+  --theme-ch4: url("../theme/chapter-4.png");
+  /* ภาพประจำบท 4 */
+  --theme-ch5: url("../theme/chapter-5.png");
+  /* ภาพประจำบท 5 (+ บัตรผ่าน) */
+
+  /* ---------- สีหลัก ---------- */
+  --theme-night-1: #05070F;
+  /* ท้องฟ้าด้านบนสุด / พื้นหลังของเว็บ */
+  --theme-night-2: #0B1124;
+  /* ท้องฟ้ากลาง */
+  --theme-night-3: #18213F;
+  /* ขอบฟ้า */
+  --theme-text: #ECF0F8;
+  /* ตัวหนังสือหลัก */
+  --theme-muted: #A7B2CA;
+  /* ตัวหนังสือรอง */
+  --theme-wisp: #FFD99C;
+  /* ดวงไฟนำทาง / หัวข้อเล็ก / เส้นโฟกัส */
+  --theme-crystal: #DCE6FA;
+  /* ปุ่มหลัก (คริสตัลแสงจันทร์) */
+  --theme-silver: #B9C5DB;
+  /* ออโรราตอนเริ่ม (ก่อนสีกลับมา) */
+  /* สีของแต่ละสาขา (DGA ส้มแดง / DGD เหลืองทอง / IGD เขียว / AFX ฟ้า / DEN ชมพู) อยู่ที่ assets/js/look.js */
+}
+
+/* ---------- ฟอนต์ (assets/fonts/) ----------
+ * Trirong              = หัวข้อภาษาไทย (ชื่อฉาก ชื่อบท ชื่อผลลัพธ์)
+ * IBM Plex Sans Thai   = เนื้อความ ปุ่ม แบบฟอร์ม
+ * Cormorant Garamond   = ชื่อเมือง "Imagine City" บนหน้าปก (มีเฉพาะตัวอักษรอังกฤษ)
+ * ถ้าจะเปลี่ยนฟอนต์: ใส่ไฟล์ .woff2 ใหม่ในโฟลเดอร์ assets/fonts/ แล้วแก้ชื่อไฟล์ใน url(...) ด้านล่าง */
+@font-face {
+  font-family: "Trirong";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/trirong-400-thai.woff2") format("woff2");
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Trirong";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/trirong-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Trirong";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/trirong-500-thai.woff2") format("woff2");
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Trirong";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/trirong-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Trirong";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/trirong-600-thai.woff2") format("woff2");
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Trirong";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/trirong-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Thai";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-thai-400-thai.woff2") format("woff2");
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Thai";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-thai-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Thai";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-thai-500-thai.woff2") format("woff2");
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Thai";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-thai-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Thai";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-thai-600-thai.woff2") format("woff2");
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Thai";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-thai-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

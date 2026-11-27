@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Imagine City: คืนสุดท้ายก่อนสีจะหายไป</title>
+  <meta name="description" content="คืนนี้สีสันของ Imagine City กำลังจะหายไปทั้งเมือง และมีเธอเป็นคนเดียวที่ช่วยได้">
+  <meta name="theme-color" content="#05070F">
+  <meta name="color-scheme" content="dark">
+
+  <!-- การแชร์ลิงก์ (LINE / Facebook / X) — ตอนขึ้นเว็บจริงให้เปลี่ยน og:image / og:url เป็นลิงก์เต็ม https://… -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="Imagine City">
+  <meta property="og:title" content="Imagine City: คืนสุดท้ายก่อนสีจะหายไป">
+  <meta property="og:description" content="คืนนี้สีสันของ Imagine City กำลังจะหายไปทั้งเมือง และมีเธอเป็นคนเดียวที่ช่วยได้">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Imagine City: คืนสุดท้ายก่อนสีจะหายไป">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Imagine City: คืนสุดท้ายก่อนสีจะหายไป">
+  <meta name="twitter:description" content="คืนนี้สีสันของ Imagine City กำลังจะหายไปทั้งเมือง และมีเธอเป็นคนเดียวที่ช่วยได้">
+  <meta name="twitter:image" content="assets/img/og-image.jpg">
+
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+
+  <!-- ฟอนต์อยู่ในเครื่อง (assets/fonts) ไม่ต้องต่อเน็ต — ตั้งค่าใน assets/css/theme.css -->
+  <link rel="stylesheet" href="assets/css/app.css">
+  <!-- รูปตกแต่งของธีม สีหลัก และฟอนต์ — แก้ที่ไฟล์นี้ไฟล์เดียว (ไม่ต้อง build) -->
+  <link rel="stylesheet" href="assets/css/theme.css">
+
+  <!-- ลำดับสำคัญ: ตั้งค่า → เนื้อหา → ระบบคำนวณ → หน้าเว็บ (ไม่ใช้ module ดับเบิลคลิกเปิดไฟล์ได้เลย) -->
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/look.js"></script>
+  <script defer src="assets/js/engine.js"></script>
+  <script defer src="assets/js/icons.js"></script>
+  <script defer src="assets/js/art.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <!-- เอฟเฟกต์ธีมเกาะลอยฟ้า: ละอองเวทสีเงินปนหิ่งห้อยสีอุ่น · ลืมตาในอีกโลก · หน้าเดิมจางเหมือนหมอก -->
+  <script>
+    window.IC_LOOK = {
+      dust: { color: '206,218,246', color2: '255,214,150', mix: 0.2, alpha: 0.85, density: 0.42, size: 1.2, glow: true, zIndex: 2, puff: true },
+      wake: { lid: 'var(--theme-night-1, #05070F)', ms: 1700, blur: 10 },
+      fade: { ms: 600, drift: 10 }
+    };
+  </script>
+  <script defer src="assets/js/fx.js"></script>
+  <script defer src="assets/js/deco.js"></script>
+</head>
+<body>
+  <!-- ฉากหลังเกาะลอยฟ้า: แต่ละชั้นเป็นรูปของตัวเองใน assets/theme/ (ตั้งค่าใน assets/css/theme.css) -->
+  <div id="sky" class="sky" aria-hidden="true">
+    <div class="aurora"><i></i><i></i><i></i></div>
+    <div class="sky-moon"><i class="sky-moon__disc"></i><i class="sky-moon__ring"></i><i class="sky-moon__num"></i></div>
+    <div class="sky-far"><div class="sky-far__art"></div></div>
+    <div class="sky-mist sky-mist--hi"></div>
+    <div class="sky-isle sky-isle--r"><div class="sky-isle__art"></div></div>
+    <div class="sky-isle sky-isle--l"><div class="sky-isle__art"></div></div>
+    <div class="sky-mist sky-mist--lo"></div>
+  </div>
+  <div id="skyline" class="skyline" aria-hidden="true"></div>
+  <!-- แสงวาบตอนตกผ่านประตูมิติ (หน้าปก → ก่อนออกเดินทาง) -->
+  <div class="sky-flare" aria-hidden="true"></div>
+
+  <header id="topbar" class="topbar" hidden></header>
+
+  <main id="stage" class="stage">
+    <div class="boot"><span class="orb orb--lg" aria-hidden="true"></span></div>
+    <noscript>
+      <p class="noscript">เว็บนี้ต้องเปิด JavaScript ในเบราว์เซอร์ก่อนจึงจะเล่นได้</p>
+    </noscript>
+  </main>
+
+  <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
